@@ -1,6 +1,6 @@
 {
   "name": "dsh-deepsea-restart",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One-click restart for DSH. Stop guessing which menu hides “quit”: one tap confirms, the host shuts down, and a fresh process comes back on its own — so you never have to quit and reopen DSH by hand. Works on the dsh-go phone app and on the web/desktop host.",
   "type": "module",
   "license": "MIT",
