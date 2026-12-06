@@ -1,0 +1,89 @@
+{
+  "name": "dsh-deepsea-restart",
+  "version": "0.1.0",
+  "description": "One-click restart for DSH. Stop guessing which menu hides “quit”: one tap confirms, the host shuts down, and a fresh process comes back on its own — so you never have to quit and reopen DSH by hand. Works on the dsh-go phone app and on the web/desktop host.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/relaunch.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "dsh-go",
+    "restart",
+    "deep-sea"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "深海重启",
+      "en": "Deep Sea Restart"
+    },
+    "icon": "refresh",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "restart-dsh",
+          "label": {
+            "zh": "重启",
+            "en": "Restart"
+          },
+          "icon": "refresh"
+        }
+      ],
+      "panels": [
+        {
+          "id": "restart-dialog",
+          "title": {
+            "zh": "重启 DSH",
+            "en": "Restart DSH"
+          },
+          "icon": "refresh",
+          "placement": [
+            "chat.panel",
+            "session.tab"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  },
+  "main": "./lib/index.js",
+  "author": "Kifuca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kifuca/dsh-deepsea-restart.git"
+  },
+  "homepage": "https://github.com/Kifuca/dsh-deepsea-restart#readme",
+  "bugs": {
+    "url": "https://github.com/Kifuca/dsh-deepsea-restart/issues"
+  }
+}

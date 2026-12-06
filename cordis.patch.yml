@@ -1,0 +1,4 @@
+# One row: the package name must equal "name" in package.json.
+- insert:
+    - id: dsh-deepsea-restart
+      name: dsh-deepsea-restart
